@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TTA-CaP: Test-Time Adaptation via Cache Personalization for Facial Expression Recognition in Videos</title>
+  <meta name="description" content="TTA-CaP: a gradient-free, cache-based test-time adaptation method that personalizes vision-language models for video facial expression recognition. WACV 2027.">
+  <meta property="og:title" content="TTA-CaP (WACV 2027)">
+  <meta property="og:description" content="Test-Time Adaptation via Cache Personalization for Facial Expression Recognition in Videos">
+  <meta property="og:image" content="static/images/method.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="logos">
+      <a href="https://www.etsmtl.ca/" target="_blank" rel="noopener"><img src="static/logos/ets.png" alt="ÉTS Montréal" class="logo-ets"></a>
+      <a href="https://liviamtl.ca/" target="_blank" rel="noopener"><img src="static/logos/livia.png" alt="LIVIA" class="logo-livia"></a>
+      <a href="https://wacv.thecvf.com/" target="_blank" rel="noopener"><img src="static/logos/wacv2027.png" alt="WACV 2027" class="logo-wacv"></a>
+    </div>
+
+    <h1 class="title"><span class="mono">TTA-CaP</span>: Test-Time Adaptation via Cache Personalization for Facial Expression Recognition in Videos</h1>
+    <p class="venue">WACV 2027</p>
+
+    <p class="authors">
+      <span class="author">Masoumeh Sharafi<sup>1</sup></span>,
+      <span class="author">Muhammad Osama Zeeshan<sup>1</sup></span>,
+      <span class="author">Soufiane Belharbi<sup>1</sup></span>,
+      <span class="author">Alessandro Lameiras Koerich<sup>2</sup></span>,
+      <span class="author">Marco Pedersoli<sup>1</sup></span>,
+      <span class="author">Eric Granger<sup>1</sup></span>
+    </p>
+    <p class="affiliations">
+      <span><sup>1</sup>LIVIA, Dept. of Systems Engineering</span>
+      <span><sup>2</sup>LIVIA, Dept. of Software and IT Engineering</span>
+      <br>ÉTS Montréal, Canada
+    </p>
+
+    <!-- Link buttons. To activate a placeholder, set its href and remove the "disabled" class and the "soon" span. -->
+    <nav class="buttons">
+      <a class="btn" href="https://arxiv.org/abs/2603.21309" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm4 18H6V4h7v5h5z"/></svg>Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/2603.21309" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zm0 7h18v4H3zm0 7h18v4H3z" opacity=".9"/></svg>arXiv</a>
+      <a class="btn disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></svg>Supplementary<span class="soon">soon</span></a>
+      <a class="btn" href="https://github.com/MasoumehSharafi/TTA-CaP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zm8 13h2v3h3v1H8v-1h3z"/></svg>Poster<span class="soon">soon</span></a>
+      <a class="btn disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>Video<span class="soon">soon</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+  <div class="container wide">
+    <figure>
+      <img src="static/images/teaser.png" alt="Comparison of prior cache-based TTA and TTA-CaP, and test-time complexity versus WAR">
+      <figcaption><b>(a)</b> Prior cache-based TTA relies only on a dynamic cache of test samples. <b>(b)</b> <span class="mono">TTA-CaP</span> adds a personalized static cache built from the source subjects closest to the target. <b>(c)</b> <span class="mono">TTA-CaP</span> reaches the highest WAR on BioVid at a fraction of the test-time GFLOPs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>Abstract</h2>
+    <p class="abstract">
+      Facial expression recognition (FER) in videos requires model personalization to capture the considerable variations across subjects. Vision-language models (VLMs) offer strong transfer to downstream tasks through image-text alignment, but their performance can still degrade under inter-subject distribution shifts. Personalizing models using test-time adaptation (TTA) methods can mitigate this challenge. However, most state-of-the-art TTA methods rely on unsupervised parameter optimization, introducing computational overhead that is impractical in many real-world applications. This paper introduces TTA through Cache Personalization (TTA-CaP), a cache-based TTA method that enables cost-effective (gradient-free) personalization of VLMs for video FER. Prior cache-based TTA methods rely solely on dynamic memories that store test samples, which can accumulate errors and drift due to noisy pseudo-labels. To address this limitation, TTA-CaP introduces three complementary caches: a personalized static cache constructed through feature-statistics matching, a positive target cache that accumulates reliable subject-specific samples, and a negative target cache that stores low-confidence cases as negative samples. To prevent target-cache corruption, a tri-gate mechanism controls cache updates based on temporal stability, confidence, and consistency with the personalized static cache. Together, the caches provide complementary, subject-matched positive and negative evidence for robust personalization. Finally, TTA-CaP refines predictions by fusing embeddings, yielding representations that support temporally stable video-level predictions. Our experiments on three challenging video FER datasets (BioVid, StressID, and BAH) indicate that TTA-CaP can outperform state-of-the-art TTA methods under subject-specific and environmental shifts, while maintaining low computational and memory overhead for real-world deployment.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Method</h2>
+    <figure class="wide-fig">
+      <img src="static/images/method.png" alt="Overview of TTA-CaP">
+      <figcaption>Overview of <span class="mono">TTA-CaP</span>. Frozen CLIP encoders, a personalized static cache and two tri-gated target caches, fused at the embedding level.</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Personalized static cache</h3>
+        <p>Offline, DBSCAN prototypes are stored per source subject and class, together with each subject's feature mean and standard deviation. At test time, the <i>m</i>&nbsp;=&nbsp;3 source subjects closest to the target (diagonal Fréchet distance) form the static cache. Only stored prototypes are used, never raw source videos.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Tri-gated dynamic caches</h3>
+        <p>A <b>temporal</b> gate (majority label over the last <i>W</i>&nbsp;=&nbsp;3 clips), a <b>prototype</b> gate (agreement with the static cache by a margin) and an <b>entropy</b> gate decide whether a clip enters the positive cache (confident) or the negative cache (uncertain). Caches have a fixed size per class, so memory stays constant.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Embedding-level fusion</h3>
+        <p>The test embedding is refined with evidence retrieved from all three caches:</p>
+        <p class="eq">z<sub>t</sub><sup>fuse</sup> = z<sub>t</sub> + z<sub>t</sub><sup>src,tgt</sup> + z<sub>t</sub><sup>tgt+</sup> − z<sub>t</sub><sup>tgt−</sup></p>
+        <p>No back-propagation is needed at test time.</p>
+      </div>
+    </div>
+
+    <figure class="half">
+      <img src="static/images/fig3b_subject_matching.png" alt="Source-subject matching for target Sub-1">
+      <figcaption>Personalized source-subject matching: target Sub-1 and its top-3 BioVid source subjects selected by diagonal Fréchet distance <i>S</i>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container wide">
+    <h2>Results</h2>
+    <p class="lead">WAR and F1 (%) on three video FER datasets: BioVid (pain), StressID (stress) and BAH (ambivalence/hesitancy). Results are averaged over 10 unseen target subjects per dataset (± std). <b>Best</b> in bold, <u>second best</u> underlined.</p>
+    <div class="table-wrap">
+      <table class="results">
+        <thead>
+          <tr><th rowspan="2">Protocol</th><th rowspan="2" class="left">Method</th><th colspan="2">BioVid</th><th colspan="2">StressID</th><th colspan="2">BAH</th></tr>
+          <tr><th>WAR&nbsp;↑</th><th>F1&nbsp;↑</th><th>WAR&nbsp;↑</th><th>F1&nbsp;↑</th><th>WAR&nbsp;↑</th><th>F1&nbsp;↑</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td>ZS</td><td class="left">CLIP-ViT-B/32 <span class="v">ICML'21</span></td><td>50.0</td><td>33.3</td><td>60.4</td><td>34.8</td><td>39.5</td><td>28.1</td></tr>
+          <tr class="grp"><td rowspan="4">FT</td><td class="left">CLIP-ViT-B/32<sup>†</sup> <span class="v">ICML'21</span></td><td>69.7</td><td>66.6</td><td>67.0</td><td>44.5</td><td>60.4</td><td>39.8</td></tr>
+          <tr><td class="left">EmoCLIP <span class="v">FG'24</span></td><td>67.7</td><td>63.4</td><td>63.5</td><td>35.9</td><td>56.2</td><td>36.5</td></tr>
+          <tr><td class="left">X-CLIP <span class="v">ECCV'22</span></td><td>70.9</td><td>57.9</td><td>62.3</td><td>41.3</td><td>63.0</td><td>39.2</td></tr>
+          <tr><td class="left">Exp-CLIP <span class="v">WACV'25</span></td><td>70.2</td><td>66.7</td><td>63.1</td><td>44.5</td><td>62.2</td><td>38.5</td></tr>
+          <tr class="grp"><td rowspan="10">FT + TTA</td><td class="left">TPT <span class="v">NeurIPS'22</span></td><td>71.1</td><td>67.5</td><td>70.9</td><td>57.9</td><td>65.6</td><td>39.7</td></tr>
+          <tr><td class="left">TDA <span class="v">CVPR'24</span></td><td>71.4</td><td>68.2</td><td>69.7</td><td>49.9</td><td>65.2</td><td>39.9</td></tr>
+          <tr><td class="left">DPE <span class="v">NeurIPS'24</span></td><td>73.1</td><td>69.6</td><td>71.3</td><td>54.2</td><td>66.7</td><td>39.4</td></tr>
+          <tr><td class="left">PromptAlign <span class="v">NeurIPS'23</span></td><td>75.3</td><td>71.6</td><td>74.6</td><td>53.2</td><td>67.1</td><td>39.7</td></tr>
+          <tr><td class="left">ReTA <span class="v">ACMMM'25</span></td><td>75.1</td><td>71.3</td><td>71.8</td><td>52.8</td><td>67.6</td><td>39.8</td></tr>
+          <tr><td class="left">MCP <span class="v">ICCV'25</span></td><td>75.7</td><td>73.0</td><td>75.5</td><td>58.2</td><td>67.6</td><td>40.1</td></tr>
+          <tr><td class="left">T3AL <span class="v">CVPR'24</span></td><td>76.1</td><td>72.9</td><td>75.9</td><td>59.4</td><td>67.9</td><td>40.7</td></tr>
+          <tr><td class="left">CRG <span class="v">ICLR'25</span></td><td>76.4</td><td>73.8</td><td>76.5</td><td>60.3</td><td>68.1</td><td>40.8</td></tr>
+          <tr class="sep"><td class="left">TTA-CaP w/o PC</td><td><u>78.1</u></td><td><u>77.9</u></td><td><u>79.2</u></td><td><u>65.8</u></td><td><u>70.5</u></td><td><u>42.2</u></td></tr>
+          <tr class="ours"><td class="left"><b>TTA-CaP (ours)</b></td><td><b>84.2</b></td><td><b>81.3</b></td><td><b>81.5</b></td><td><b>67.9</b></td><td><b>72.1</b></td><td><b>43.8</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">ZS: zero-shot. FT: fine-tuned. PC: personalized static cache. A paired Wilcoxon signed-rank test on subject-wise WAR against the strongest baseline (CRG) gives p = 0.031 (BioVid), 0.006 (StressID) and 0.002 (BAH). See the paper for per-subject results.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container wide">
+    <h2>Ablations</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Component ablation (BioVid)</h3>
+        <table class="results small">
+          <thead><tr><th class="left">Method</th><th>WAR (%)</th><th>Δ</th></tr></thead>
+          <tbody>
+            <tr class="ours"><td class="left"><b>TTA-CaP (full)</b></td><td><b>84.2</b></td><td>–</td></tr>
+            <tr><td class="left">w/o Positive Cache</td><td>81.2</td><td class="neg">−3.0</td></tr>
+            <tr><td class="left">w/o Negative Cache</td><td>82.0</td><td class="neg">−2.2</td></tr>
+            <tr><td class="left">w/o Tri-Gate</td><td>80.7</td><td class="neg">−3.5</td></tr>
+            <tr><td class="left">w/o Temporal Encoder</td><td>83.6</td><td class="neg">−0.6</td></tr>
+            <tr><td class="left">w/o Personalized Static Cache</td><td>78.1</td><td class="neg">−6.1</td></tr>
+            <tr><td class="left">w/o Embedding-Level Fusion</td><td>84.0</td><td class="neg">−0.2</td></tr>
+          </tbody>
+        </table>
+        <p class="cap">Removing any component lowers WAR. The personalized static cache matters most, then the tri-gate.</p>
+      </div>
+      <div class="card">
+        <h3>Tri-gate leave-one-out</h3>
+        <img src="static/images/fig4_trigate_ablation.png" alt="Tri-gate ablation on BioVid">
+        <p class="cap">Removing the temporal, entropy or prototype gate drops WAR by 4.0, 3.5 and 4.7 points. The prototype gate matters most.</p>
+      </div>
+      <div class="card">
+        <h3>Number of matched source subjects <i>m</i></h3>
+        <img src="static/images/fig3a_matched_subjects.png" alt="Effect of number of selected source subjects">
+        <p class="cap">A few matched subjects are enough: WAR saturates at <i>m</i>&nbsp;=&nbsp;2–3 on all datasets, so we use <i>m</i>&nbsp;=&nbsp;3.</p>
+      </div>
+      <div class="card">
+        <h3>Larger target populations (BioVid)</h3>
+        <img src="static/images/fig5_robustness.png" alt="Robustness to number of target subjects">
+        <p class="cap">From 10 to 30 unseen target subjects, WAR stays at 83.6–84.2% and F1 at 80.3–81.8%, since each subject is personalized independently.</p>
+      </div>
+    </div>
+
+    <div class="card full">
+      <h3>Subject-level vs. video-level personalization (BioVid)</h3>
+      <table class="results small">
+        <thead><tr><th class="left">Personalization protocol</th><th>WAR (%)</th><th>F1 (%)</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td class="left">Subject-level</td><td><b>84.2</b></td><td><b>81.3</b></td><td>1.0×</td></tr>
+          <tr><td class="left">Video-level (online)</td><td>83.4</td><td>79.1</td><td>~4.0×</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Building the static cache from a single recording stays close to the subject-level setting and still beats all competing TTA methods.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button class="copy" type="button" onclick="copyBib(this)">Copy</button>
+<pre id="bibtex"><code>@inproceedings{sharafi2027ttacap,
+  title     = {Test-Time Adaptation via Cache Personalization for Facial Expression Recognition in Videos},
+  author    = {Sharafi, Masoumeh and Zeeshan, Muhammad Osama and Belharbi, Soufiane and Koerich, Alessandro Lameiras and Pedersoli, Marco and Granger, Eric},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Acknowledgment</h2>
+    <p>This work was supported in part by the Fonds de recherche du Québec – Santé, the Natural Sciences and Engineering Research Council of Canada, the Canada Foundation for Innovation (CFI), and the Digital Research Alliance of Canada.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Contact: Masoumeh Sharafi, LIVIA, ÉTS Montréal · <a href="https://github.com/MasoumehSharafi/TTA-CaP">github.com/MasoumehSharafi/TTA-CaP</a></p>
+    <p class="small">Page layout inspired by the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page (CC BY-SA 4.0).</p>
+  </div>
+</footer>
+
+<script>
+function copyBib(btn) {
+  navigator.clipboard.writeText(document.getElementById('bibtex').innerText).then(function () {
+    btn.textContent = 'Copied';
+    setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+  });
+}
+</script>
+</body>
+</html>

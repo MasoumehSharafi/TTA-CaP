@@ -1,0 +1,131 @@
+/* TTA-CaP project page. Colors match the WACV 2027 poster. */
+:root {
+  --band: #445F7D;     /* poster title band / header bars */
+  --sub: #3F5F82;      /* poster subheadings */
+  --ink: #2b2f36;
+  --muted: #5b6470;
+  --tint: #f3f6f9;
+  --line: #d9e0e8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 17px;
+  background: #fff;
+}
+a { color: var(--sub); }
+img { max-width: 100%; height: auto; display: block; }
+.mono { font-family: 'Source Code Pro', ui-monospace, monospace; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.container.wide { max-width: 1160px; }
+
+/* ---------- header ---------- */
+.hero { padding: 40px 0 36px; text-align: center; border-top: 8px solid var(--band); }
+.logos { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 28px; }
+.logos img { width: auto; }
+.logo-ets { height: 62px; }
+.logo-livia { height: 46px; }
+.logo-wacv { height: 70px; }
+
+.title {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 2.45rem; line-height: 1.2; font-weight: 700;
+  color: var(--band); margin: 0 auto 10px; max-width: 900px;
+}
+.venue { font-family: 'Google Sans', sans-serif; font-size: 1.3rem; font-weight: 500; color: var(--sub); margin: 0 0 18px; }
+.authors { font-size: 1.15rem; margin: 0 0 6px; }
+.author { white-space: nowrap; }
+.affiliations { color: var(--muted); margin: 0 0 22px; }
+.affiliations span { margin: 0 10px; }
+
+.buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #363636; color: #fff; text-decoration: none;
+  padding: 8px 18px; border-radius: 999px; font-size: 0.98rem;
+  transition: background .15s;
+}
+.btn:hover { background: var(--band); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+.btn.disabled { background: #9aa3ad; pointer-events: none; cursor: default; }
+.btn .soon { font-size: 0.72rem; background: rgba(255,255,255,.25); padding: 1px 7px; border-radius: 999px; margin-left: 2px; }
+
+/* ---------- sections ---------- */
+.section { padding: 48px 0; }
+.section.alt { background: var(--tint); }
+h2 {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 1.85rem; color: var(--band); text-align: center; margin: 0 0 24px;
+}
+h3 { font-family: 'Google Sans', 'Noto Sans', sans-serif; color: var(--sub); font-size: 1.15rem; margin: 0 0 10px; }
+.abstract { text-align: justify; margin: 0; }
+.lead { text-align: center; color: var(--muted); max-width: 900px; margin: 0 auto 20px; }
+
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; text-align: center; }
+.wide-fig img { width: 100%; }
+figure.half { max-width: 620px; margin: 36px auto 0; }
+
+/* method steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+.step { background: var(--tint); border-top: 4px solid var(--band); border-radius: 6px; padding: 18px 18px 8px; position: relative; }
+.step p { font-size: 0.95rem; }
+.num {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--sub); color: #fff;
+  font-weight: 700; display: grid; place-items: center; margin-bottom: 10px;
+}
+.eq { font-family: 'Times New Roman', serif; font-style: italic; font-size: 1.1rem; text-align: center; }
+
+/* tables */
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 6px; border: 1px solid var(--line); }
+table.results { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.results th, .results td { padding: 7px 10px; text-align: center; white-space: nowrap; }
+.results thead th { background: var(--band); color: #fff; font-weight: 600; }
+.results .left { text-align: left; }
+.results tbody tr { border-top: 1px solid #eef1f5; }
+.results tr.grp { border-top: 2px solid var(--line); }
+.results tr.sep { border-top: 2px solid var(--line); }
+.results td[rowspan] { color: var(--muted); font-weight: 600; vertical-align: middle; border-right: 1px solid #eef1f5; }
+.results tr.ours { background: #e6edf5; }
+.results .v { color: var(--muted); font-size: 0.78rem; }
+.results .neg { color: #a33a3a; }
+.results.small { font-size: 0.93rem; }
+.note { color: var(--muted); font-size: 0.88rem; margin-top: 12px; }
+
+/* ablations */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+.card.full { margin: 22px auto 0; max-width: 640px; }
+.card img { margin: 0 auto; max-height: 320px; width: auto; }
+.cap { color: var(--muted); font-size: 0.92rem; margin: 12px 0 0; }
+
+/* bibtex */
+.bibtex { position: relative; }
+.bibtex pre {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  padding: 18px; overflow-x: auto; font-size: 0.86rem; margin: 0;
+  font-family: 'Source Code Pro', ui-monospace, monospace;
+}
+.copy {
+  position: absolute; top: 10px; right: 10px; border: 0; border-radius: 4px;
+  background: var(--band); color: #fff; padding: 4px 12px; cursor: pointer; font-size: 0.82rem;
+}
+
+footer { background: var(--band); color: #e8eef5; padding: 24px 0; text-align: center; font-size: 0.92rem; }
+footer a { color: #fff; }
+footer p { margin: 4px 0; }
+footer .small { font-size: 0.8rem; opacity: .8; }
+
+@media (max-width: 820px) {
+  .title { font-size: 1.8rem; }
+  .steps, .grid2 { grid-template-columns: 1fr; }
+  .logos { gap: 22px; }
+  .affiliations span { display: block; margin: 0; }
+  .logo-ets { height: 46px; } .logo-livia { height: 34px; } .logo-wacv { height: 52px; }
+}
